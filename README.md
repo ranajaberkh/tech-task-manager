@@ -1,40 +1,39 @@
-# tech-task-manager
-#include <iostream>
-#include <string>
-#include <vector>
+# Tech Task Manager
 
-using namespace std;
+برنامج بسيط لإدارة المهام التقنية باستخدام C++
 
+## الميزات
+- ✅ إضافة مهام جديدة
+- ✅ عرض قائمة المهام
+- ✅ تحديد أولويات المهام (عالية/منخفضة)
+
+## المتطلبات
+- C++ Compiler (GCC, Clang, MSVC)
+- Standard Library support
+
+## كيفية التشغيل
+
+```bash
+# ترجمة البرنامج
+g++ -o task-manager main.cpp
+
+# تشغيل البرنامج
+./task-manager
+```
+
+## الاستخدام
+1. اختر **1** لإضافة مهمة جديدة
+2. اختر **2** لعرض جميع المهام
+3. اختر **3** للخروج من البرنامج
+
+## الهيكل
+```
 struct Task {
-    int id;
-    string title;
-    string priority;
+    int id;           // معرّف المهمة
+    string title;     // عنوان المهمة
+    string priority;  // الأولوية (High/Low)
 };
+```
 
-int main() {
-    vector<Task> taskList;
-    int choice;
-
-    while (true) {
-        cout << "\n--- Tech Task Manager ---\n";
-        cout << "1. Add Task\n2. Show Tasks\n3. Exit\nChoose: ";
-        cin >> choice;
-
-        if (choice == 1) {
-            Task t;
-            cout << "Task ID: "; cin >> t.id;
-            cout << "Task Title: "; cin.ignore(); getline(cin, t.title);
-            cout << "Priority (High/Low): "; getline(cin, t.priority);
-            taskList.push_back(t);
-            cout << "Task added!\n";
-        } 
-        else if (choice == 2) {
-            cout << "\n--- Your Tasks ---\n";
-            for (const auto& t : taskList) {
-                cout << "ID: " << t.id << " | Title: " << t.title << " | Priority: " << t.priority << endl;
-            }
-        } 
-        else if (choice == 3) break;
-    }
-    return 0;
-}
+## الترخيص
+MIT License
